@@ -1,0 +1,8 @@
+services:
+  app:
+    build: ../app
+    environment:
+      # Substitua <SENHA> e <RDS_ENDPOINT>
+      DATABASE_URL: "mysql+pymysql://admin:<SENHA>@<RDS_ENDPOINT>:3306/appdb"
+    ports:
+      - "80:8080"

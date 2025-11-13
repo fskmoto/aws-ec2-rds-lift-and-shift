@@ -1,0 +1,25 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: proj1_db
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: appdb
+      MYSQL_USER: appuser
+      MYSQL_PASSWORD: apppass
+    ports:
+      - "3306:3306"
+    volumes:
+      - dbdata:/var/lib/mysql
+  app:
+    build: ./app
+    container_name: proj1_app
+    environment:
+      DATABASE_URL: "mysql+pymysql://appuser:apppass@db:3306/appdb"
+      FLASK_ENV: development
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+volumes:
+  dbdata:
